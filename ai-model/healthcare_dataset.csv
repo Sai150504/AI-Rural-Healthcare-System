@@ -1,0 +1,16 @@
+temperature,humidity,rainfall,disease
+34,80,90,Dengue
+33,78,85,Dengue
+29,65,40,Malaria
+28,60,30,Malaria
+35,88,95,Dengue
+31,70,50,Viral Fever
+27,58,20,Malaria
+32,75,60,Viral Fever
+36,90,100,Dengue
+30,68,45,Viral Fever
+26,55,15,Malaria
+37,92,110,Dengue
+33,72,55,Viral Fever
+29,62,35,Malaria
+34,85,92,Dengue
