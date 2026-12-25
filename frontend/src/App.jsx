@@ -1,8 +1,10 @@
+
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Chatbot from "./pages/Chatbot";
 import AdminReports from "./pages/AdminReports";
 import HealthReport from "./pages/HealthReport";
 import MedicineInventory from "./pages/MedicineInventory";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
 
@@ -22,38 +24,21 @@ import Analytics from "./pages/Analytics";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
-
   return (
-
-    <BrowserRouter>
-
+    <BrowserRouter basename="/AI-Rural-Healthcare-System">
       <Routes>
 
-        {/* LOGIN */}
+        <Route path="/" element={<Login />} />
 
-        <Route
-          path="/"
-          element={<Login />}
-        />
-
-        {/* REGISTER */}
-
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-
-        {/* PROTECTED ROUTES */}
+        <Route path="/register" element={<Register />} />
 
         <Route
           path="/dashboard"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <Dashboard />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
@@ -62,11 +47,9 @@ function App() {
           path="/hospitals"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <Hospitals />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
@@ -75,11 +58,9 @@ function App() {
           path="/doctors"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <Doctors />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
@@ -88,24 +69,25 @@ function App() {
           path="/predictions"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <Predictions />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
-<Route path="/chatbot" element={<Chatbot />} />
+
+        <Route
+          path="/chatbot"
+          element={<Chatbot />}
+        />
+
         <Route
           path="/alerts"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <Alerts />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
@@ -114,69 +96,64 @@ function App() {
           path="/reports"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <Reports />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
-<Route
-  path="/health-report"
-  element={<HealthReport />}
-/>
+
+        <Route
+          path="/health-report"
+          element={<HealthReport />}
+        />
+
         <Route
           path="/pharmacies"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <Pharmacies />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
-<Route
-  path="/medicine"
-  element={<MedicineInventory />}
-/>
+
+        <Route
+          path="/medicine"
+          element={<MedicineInventory />}
+        />
+
         <Route
           path="/map"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <MapPage />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
-<Route
-  path="/admin-reports"
-  element={<AdminReports />}
-/>
+
+        <Route
+          path="/admin-reports"
+          element={<AdminReports />}
+        />
+
         <Route
           path="/analytics"
           element={
             <ProtectedRoute>
-
               <MainLayout>
                 <Analytics />
               </MainLayout>
-
             </ProtectedRoute>
           }
         />
 
       </Routes>
-
     </BrowserRouter>
-
   );
-
 }
 
 export default App;
